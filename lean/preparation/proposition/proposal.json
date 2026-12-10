@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The adjacency spectrum is nonintegral, while the Laplacian, signless Laplacian and common-neighborhood spectra are integral.",
+      "id": "adjacency-nonintegral",
+      "lean_fragment": "¬ sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .adjacency) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency spectrum is nonintegral, while the Laplacian, signless Laplacian and common-neighborhood spectra are integral.",
+      "id": "laplacian-integral",
+      "lean_fragment": "sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .laplacian) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency spectrum is nonintegral, while the Laplacian, signless Laplacian and common-neighborhood spectra are integral.",
+      "id": "signless-laplacian-integral",
+      "lean_fragment": "sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .signless) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency spectrum is nonintegral, while the Laplacian, signless Laplacian and common-neighborhood spectra are integral.",
+      "id": "common-neighborhood-integral",
+      "lean_fragment": "sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .commonNeighbour) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E(B(G))<n$",
+      "id": "adjacency-hypoenergetic",
+      "lean_fragment": "sgbProblem49Energy (sgbProblem49Graph G) .adjacency < (Fintype.card (SGBVertex G) : ℝ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E(B(G))\\le 2(n-1)$",
+      "id": "adjacency-not-hyperenergetic",
+      "lean_fragment": "sgbProblem49Energy (sgbProblem49Graph G) .adjacency ≤ 2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$LE(B(G))\\le 2(n-1)$",
+      "id": "laplacian-not-hyperenergetic",
+      "lean_fragment": "sgbProblem49Energy (sgbProblem49Graph G) .laplacian ≤ 2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$LE^{+}(B(G))\\le 2(n-1)$",
+      "id": "signless-not-hyperenergetic",
+      "lean_fragment": "sgbProblem49Energy (sgbProblem49Graph G) .signless ≤ 2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E_{CN}(B(G))\\le 2(n-1)(n-2)$",
+      "id": "common-neighborhood-not-hyperenergetic",
+      "lean_fragment": "sgbProblem49Energy (sgbProblem49Graph G) .commonNeighbour ≤\n      2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) * ((Fintype.card (SGBVertex G) : ℝ) - 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E(B(G))\\le LE(B(G))$",
+      "id": "adjacency-at-most-laplacian",
+      "lean_fragment": "sgbProblem49Energy (sgbProblem49Graph G) .adjacency ≤ sgbProblem49Energy (sgbProblem49Graph G) .laplacian",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7677f29b724ef02dfd70fa5d82af5bb34151482",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes all ten conclusions on one graph, using every ordered pair and subgroup vertex, eigenvalue multisets, and the mean degree of the entire graph for both centered energies.",
+      "credit": "Shrabani Das, Ahmad Erfanian and Rajat Kanti Nath posed Problem 4.9 in arXiv:2601.04004v1. TrureTuring’s fixed EnergyBounds.result is credited for the complete universal answer.",
+      "motivation": "The authors computed spectra and energies for specified dihedral and dicyclic families and asked whether a finite nonabelian group could violate any of the resulting properties.",
+      "statement": "Do all finite nonabelian groups $G$ have subgroup generating bipartite graphs $B(G)$ satisfying every conclusion of Remark 4.1? Explicitly, writing $n=|V(B(G))|$, determine whether the following conjunction holds for every such $G$.\n\n1. The adjacency spectrum is nonintegral, while the Laplacian, signless Laplacian and common-neighborhood spectra are integral.\n2. $E(B(G))<n$.\n3. $E(B(G))\\le 2(n-1)$, $LE(B(G))\\le 2(n-1)$, $LE^{+}(B(G))\\le 2(n-1)$, and $E_{CN}(B(G))\\le 2(n-1)(n-2)$.\n4. $E(B(G))\\le LE(B(G))$.\n\nThe authors ask whether a finite nonabelian counterexample exists. Proving this universal conjunction answers their Problem 4.9 in the negative. A counterexample to any conjunct answers it in the affirmative.",
+      "title": "Spectra and energies of nonabelian subgroup generating graphs (Das–Erfanian–Nath, Problem 4.9)"
+    },
+    "zh": {
+      "contribution": "Lean 目标在同一张图上形式化全部十项结论，保留全体有序对和子群顶点，以特征值多重集求和，并使用全图平均度定义两种中心化能量。",
+      "credit": "第 4.9 题由 Shrabani Das、Ahmad Erfanian 与 Rajat Kanti Nath 在 arXiv:2601.04004v1 提出。完整的全称结论由固定版本的 TrureTuring 声明 EnergyBounds.result 给出。",
+      "motivation": "作者计算了指定的二面体群与双循环群的子群生成二部图的谱和能量，并询问任一结论能否被有限非阿贝尔群的反例推翻。",
+      "statement": "是否每个有限非阿贝尔群 $G$ 的子群生成二部图 $B(G)$ 都满足 Remark 4.1 的全部结论？具体地，记 $n=|V(B(G))|$，判断以下合取命题是否对所有这样的 $G$ 成立。\n\n1. 邻接谱非整，而拉普拉斯谱、无符号拉普拉斯谱及公共邻域谱均为整谱。\n2. $E(B(G))<n$。\n3. $E(B(G))\\le 2(n-1)$、$LE(B(G))\\le 2(n-1)$、$LE^{+}(B(G))\\le 2(n-1)$，且 $E_{CN}(B(G))\\le 2(n-1)(n-2)$。\n4. $E(B(G))\\le LE(B(G))$。\n\n原文询问是否存在有限非阿贝尔反例。证明此全称合取命题就给出第 4.9 题的否定回答，任一条件的反例则给出肯定回答。",
+      "title": "非阿贝尔群的子群生成二部图的谱与能量（Das–Erfanian–Nath 第 4.9 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043357-1A73-DasNonabelianSubgroupGeneratingGraphEnergies",
+  "review_scope": {
+    "boundary_cases": "Repeated pairs and ungenerated subgroup vertices both occur in the stated carrier. Isolated vertices remain in the multiset spectrum and in the mean degree denominator. The identity pair and trivial subgroup ensure a nonempty graph, and the comparison constants use real subtraction.",
+    "correspondence": {
+      "conclusion": "The conjunction requires adjacency nonintegrality, three integral spectra, the strict order bound for adjacency energy, four weak complete-graph bounds, and adjacency energy at most Laplacian energy.",
+      "correspondence": "Lean fixes the universal conjunction P over finite nonabelian groups. An affirmative answer to the paper’s counterexample question corresponds to a disproof of P. A proof of P rules out every such counterexample.",
+      "definitions": "Pages 1–2 supply the four matrices, the eigenvalue multiplicities, the four energies and the comparison bounds. The graph follows the p. 2 disjoint union and generated-subgroup adjacency. The signless matrix follows the explicit Q = D + A and the spectral convention used in Lemma 2.4.",
+      "hypotheses": "The quantifier ranges over a group with a finite carrier and a pair of elements that fail to commute. All subgroup vertices belong to the graph, including any with no generating pair.",
+      "reviewer": "site-review-lKJSurEk_g04aT5BltoGnb4dvorAaZVsDtjntvHxigo",
+      "scope": "All ten properties in Remark 4.1 are required for every group in Problem 4.9. The p. 2 question about existence of a CN-hyperenergetic graph ranges over arbitrary finite simple graphs and is a separate entry.",
+      "source_statement": "Problem 4.9 on p. 20 asks whether any finite nonabelian group has a subgroup generating bipartite graph that violates the conclusions of Remark 4.1(a)–(c)."
+    },
+    "dependencies": "The target defines the graph, matrix choices, integral spectrum and energies from Mathlib. The independent citation uses the fixed TrureTuring EnergyBounds.result through Solution.lean. The designated CI checks elaboration against that revision.",
+    "domains": "The Lean group universe is Type and supports the same finite group range as the cited declaration. Vertices are the sum of ordered pairs and the finite subgroup type. The four matrices are real and symmetric, with real spectra and energies.",
+    "nonvacuity": "The group of permutations of three elements is finite and the transpositions (12) and (23) fail to commute. Its subgroup generating bipartite graph lies in the quantifier domain.",
+    "preparer": "site-publication-e7677f29b724ef02dfd70fa5d82af5bb34151482",
+    "reviewer": "site-review-lKJSurEk_g04aT5BltoGnb4dvorAaZVsDtjntvHxigo",
+    "source_sha256": "917452ebd8c51c67d8d29c7606e6fd7c615f972819b84a09803ccfdc187b20e1",
+    "target_digest": "d2b2f435ba0d87c1097f3c3b712c140acac8e7461dc43c85c051da6ce981c372"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shrabani Das",
+      "Ahmad Erfanian",
+      "Rajat Kanti Nath"
+    ],
+    "locator": "Concluding remark, Remark 4.1(a)–(c) and Problem 4.9, printed p. 20 (PDF p. 20).",
+    "path": "README.md",
+    "prior_credit": "Das, Erfanian and Nath posed Problem 4.9 after proving the conclusions for the specified dihedral and dicyclic families. The fixed TrureTuring declaration EnergyBounds.result proves the full universal conjunction under the explicit Q = D + A convention, answering the counterexample question negatively.",
+    "revision": "e7677f29b724ef02dfd70fa5d82af5bb34151482",
+    "sha256": "917452ebd8c51c67d8d29c7606e6fd7c615f972819b84a09803ccfdc187b20e1"
+  },
+  "source_digest": "917452ebd8c51c67d8d29c7606e6fd7c615f972819b84a09803ccfdc187b20e1",
+  "sources": {
+    "README.md": {
+      "sha256": "917452ebd8c51c67d8d29c7606e6fd7c615f972819b84a09803ccfdc187b20e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset Polynomial\n\nabbrev SGBVertex (G : Type) [Group G] := (G × G) ⊕ Subgroup G\n\ndef sgbProblem49Graph (G : Type) [Group G] : SimpleGraph (SGBVertex G) where\n  Adj x y := match x, y with\n    | .inl p, .inr H => Subgroup.closure ({p.1, p.2} : Set G) = H\n    | .inr H, .inl p => Subgroup.closure ({p.1, p.2} : Set G) = H\n    | _, _ => False\n  symm := ⟨by intro x y; cases x <;> cases y <;> exact id⟩\n  loopless := ⟨by intro x; cases x <;> exact id⟩\n\nnoncomputable local instance sgbProblem49SubgroupFintype (G : Type) [Group G] [Fintype G] :\n    Fintype (Subgroup G) := by\n  classical\n  exact Fintype.ofInjective (fun H : Subgroup G => (H : Set G)) SetLike.coe_injective\n\ninductive SGBProblem49MatrixKind\n  | adjacency | laplacian | signless | commonNeighbour\n\nnoncomputable def sgbProblem49CNMatrix {V : Type} [Fintype V] (g : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun i j => if i = j then 0 else\n    ((Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j ∧ g.Adj i k ∧ g.Adj j k)).card : ℝ)\n\nnoncomputable def sgbProblem49Matrix {V : Type} [Fintype V] (g : SimpleGraph V)\n    (kind : SGBProblem49MatrixKind) : Matrix V V ℝ := by\n  classical\n  exact match kind with\n    | .adjacency => g.adjMatrix ℝ\n    | .laplacian => g.lapMatrix ℝ\n    | .signless => g.degMatrix ℝ + g.adjMatrix ℝ\n    | .commonNeighbour => sgbProblem49CNMatrix g\n\ntheorem sgbProblem49MatrixHermitian {V : Type} [Fintype V]\n    (g : SimpleGraph V) (kind : SGBProblem49MatrixKind) : (sgbProblem49Matrix g kind).IsHermitian := by\n  classical\n  cases kind with\n  | adjacency => exact g.isHermitian_adjMatrix ℝ\n  | laplacian => exact g.isHermitian_lapMatrix ℝ\n  | signless => exact (g.isHermitian_degMatrix ℝ).add (g.isHermitian_adjMatrix ℝ)\n  | commonNeighbour =>\n    apply Matrix.IsHermitian.ext\n    intro i j\n    simp [sgbProblem49Matrix, sgbProblem49CNMatrix, eq_comm, and_comm, and_left_comm]\n\nnoncomputable def sgbProblem49Spectrum {V : Type} [Fintype V] (g : SimpleGraph V)\n    (kind : SGBProblem49MatrixKind) : Multiset ℝ := by\n  classical\n  exact Finset.univ.val.map (RCLike.ofReal ∘ (sgbProblem49MatrixHermitian g kind).eigenvalues)\n\ndef sgbProblem49Integral (s : Multiset ℝ) : Prop := ∀ x ∈ s, ∃ z : ℤ, x = (z : ℝ)\n\nnoncomputable def sgbProblem49AverageDegree {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  exact 2 * (g.edgeFinset.card : ℝ) / (Fintype.card V : ℝ)\n\nnoncomputable def sgbProblem49Energy {V : Type} [Fintype V] (g : SimpleGraph V)\n    (kind : SGBProblem49MatrixKind) : ℝ :=\n  let center := match kind with\n    | .laplacian | .signless => sgbProblem49AverageDegree g\n    | _ => 0\n  ((sgbProblem49Spectrum g kind).map (fun x => |x - center|)).sum\n\n/-- All ten conclusions of Remark 4.1 for every finite nonabelian group. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G],\n    (∃ a b : G, a * b ≠ b * a) →\n    ¬ sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .adjacency) ∧\n    sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .laplacian) ∧\n    sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .signless) ∧\n    sgbProblem49Integral (sgbProblem49Spectrum (sgbProblem49Graph G) .commonNeighbour) ∧\n    sgbProblem49Energy (sgbProblem49Graph G) .adjacency < (Fintype.card (SGBVertex G) : ℝ) ∧\n    sgbProblem49Energy (sgbProblem49Graph G) .adjacency ≤ 2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) ∧\n    sgbProblem49Energy (sgbProblem49Graph G) .laplacian ≤ 2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) ∧\n    sgbProblem49Energy (sgbProblem49Graph G) .signless ≤ 2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) ∧\n    sgbProblem49Energy (sgbProblem49Graph G) .commonNeighbour ≤\n      2 * ((Fintype.card (SGBVertex G) : ℝ) - 1) * ((Fintype.card (SGBVertex G) : ℝ) - 2) ∧\n    sgbProblem49Energy (sgbProblem49Graph G) .adjacency ≤ sgbProblem49Energy (sgbProblem49Graph G) .laplacian\n",
+    "state": "preparing",
+    "target_digest": "d2b2f435ba0d87c1097f3c3b712c140acac8e7461dc43c85c051da6ce981c372"
+  },
+  "target_id": "proposition"
+}

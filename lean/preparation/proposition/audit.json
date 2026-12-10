@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated pairs and isolated subgroup vertices stay in the vertex set. Zero eigenvalues contribute integer entries and can coexist with the required nonintegral eigenvalue.",
+      "clause": "adjacency-nonintegral",
+      "conclusion": "The target negates the all-integer predicate for the adjacency spectrum, which classically means that some adjacency eigenvalue is nonintegral.",
+      "definitions": "The adjacency matrix of the literal subgroup generating graph supplies the eigenvalue multiset. Integrality quantifies over the multiset entries and admits an integer equal to each entry.",
+      "dependencies": "The target uses the Mathlib adjacency matrix and real Hermitian eigenvalues. Membership in the mapped multiset retains the all-eigenvalues test.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For every finite nonabelian G, the existential content is a noninteger adjacency eigenvalue of its graph, obtained by negating integrality.",
+      "scope_and_credit": "Das, Erfanian and Nath ask for the extension from the stated dihedral and dicyclic families. The full extension is cited to TrureTuring EnergyBounds.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated subgroup vertex yields a zero row and column of the Laplacian. Its zero eigenvalue satisfies the same integer condition.",
+      "clause": "laplacian-integral",
+      "conclusion": "All eigenvalues of the Laplacian matrix are integers, via existence of an integer with the same real value for each spectral entry.",
+      "definitions": "The Laplacian is the diagonal degree matrix minus adjacency. Its real spectrum uses every eigenvalue with multiplicity.",
+      "dependencies": "The matrix is Mathlib’s lapMatrix and the spectral predicate uses the real Hermitian eigenvalues indexed by all graph vertices.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Das, Erfanian and Nath ask for the extension from the stated dihedral and dicyclic families. The full extension is cited to TrureTuring EnergyBounds.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero degree of an isolated vertex gives a zero row and column in D + A. The associated zero remains an integral spectral entry.",
+      "clause": "signless-laplacian-integral",
+      "conclusion": "Every eigenvalue of the signless matrix D + A is an integer, giving the third spectral conjunct under the explicit matrix convention.",
+      "definitions": "The signless Laplacian is D + A. The explicit formula, the subsequent eigenvalue list naming Q, and the Q-spectrum in Lemma 2.4 support that choice.",
+      "dependencies": "Lean forms degMatrix plus adjMatrix and obtains symmetry from the two real Hermitian summands.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Remark 4.1(a) uses Q-integral. The adopted definition follows the authors’ explicit matrix and star computation. The general result is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated subgroup vertices have no common neighbors with any vertex. The diagonal is zero for every vertex by the explicit matrix definition.",
+      "clause": "common-neighborhood-integral",
+      "conclusion": "Every eigenvalue of the common-neighborhood matrix has an integer value, completing Remark 4.1(a).",
+      "definitions": "The real symmetric common-neighborhood matrix has zero diagonal and counts vertices other than i and j adjacent to both for every distinct i and j.",
+      "dependencies": "The Lean definition filters the finite vertex carrier by the two exclusions and both adjacencies, then uses the cardinality as a real matrix entry.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Das, Erfanian and Nath ask for the extension from the stated dihedral and dicyclic families. The full extension is cited to TrureTuring EnergyBounds.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues add zero to adjacency energy. Every vertex, including an isolated subgroup, still contributes one to n.",
+      "clause": "adjacency-hypoenergetic",
+      "conclusion": "Hypoenergetic on p. 2 means strict adjacency energy below the order n. The Lean conclusion uses strict real <.",
+      "definitions": "Adjacency energy is the sum of absolute values of adjacency eigenvalues with multiplicity. The order n includes all pairs and all subgroups.",
+      "dependencies": "The absolute-value sum uses center zero for adjacency. Fintype.card on the disjoint union is cast to the real comparison domain.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Das, Erfanian and Nath ask for the extension from the stated dihedral and dicyclic families. The full extension is cited to TrureTuring EnergyBounds.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex count includes any isolated subgroups. The identity pair and trivial subgroup place the graph order at least two.",
+      "clause": "adjacency-not-hyperenergetic",
+      "conclusion": "The absence of a strict excess over the complete-graph benchmark is adjacency energy at most 2(n−1). Equality is allowed.",
+      "definitions": "Adjacency energy is the zero-centered spectral sum. Page 2 gives 2(n−1) as the complete-graph comparison value at the same vertex count.",
+      "dependencies": "The target compares the adjacency spectral sum with the scalar benchmark using multiplication and real subtraction after the cardinality cast.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Das, Erfanian and Nath ask for the extension from the stated dihedral and dicyclic families. The full extension is cited to TrureTuring EnergyBounds.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph order is positive. A zero Laplacian eigenvalue contributes its absolute deviation from the global center, including zeros from isolated subgroup vertices.",
+      "clause": "laplacian-not-hyperenergetic",
+      "conclusion": "The absence of a strict excess in Laplacian energy permits equality with the p. 2 benchmark 2(n−1).",
+      "definitions": "Laplacian energy sums absolute deviations of Laplacian eigenvalues from the one whole-graph average degree 2m/n, including multiplicities.",
+      "dependencies": "The center is twice the cardinality of the actual edge finset divided by vertex count. The bound is the explicit real scalar from the paper.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Das, Erfanian and Nath ask for the extension from the stated dihedral and dicyclic families. The full extension is cited to TrureTuring EnergyBounds.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph is nonempty. A zero signless eigenvalue still contributes the absolute deviation from the common global center.",
+      "clause": "signless-not-hyperenergetic",
+      "conclusion": "The failure of strict Q-hyperenergeticity is exactly the weak upper bound LE⁺ at most 2(n−1).",
+      "definitions": "Signless Laplacian energy uses the eigenvalues of D + A, with the same global center 2m/n as Laplacian energy.",
+      "dependencies": "The signless branch uses degMatrix plus adjMatrix and shares the average-degree expression with the Laplacian branch.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Das, Erfanian and Nath ask for the extension from the stated dihedral and dicyclic families. The full extension is cited to TrureTuring EnergyBounds.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain has at least two vertices and the right-hand factors use real subtraction. Isolated vertices remain in the order and contribute zero eigenvalues.",
+      "clause": "common-neighborhood-not-hyperenergetic",
+      "conclusion": "The p. 20 CN comparison is the absence of strict excess over 2(n−1)(n−2), expressed as a weak real upper bound.",
+      "definitions": "Common-neighborhood energy is the sum of absolute values of eigenvalues of the zero-diagonal count matrix. Page 2 gives 2(n−1)(n−2).",
+      "dependencies": "Lean uses the commonNeighbour branch of the spectral absolute-value sum and writes both scalar benchmark factors directly.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "Remark 4.1(b) restricts this comparison to subgroup generating graphs in Problem 4.9. The separately cited general-graph existence question on p. 2 has wider scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated subgroup vertices stay in both spectra. Their zero entries contribute zero to adjacency energy and the absolute global center to Laplacian energy.",
+      "clause": "adjacency-at-most-laplacian",
+      "conclusion": "The E–LE comparison is adjacency energy at most Laplacian energy, with equality permitted. It is the final conjunct.",
+      "definitions": "The two sides use the same subgroup generating graph. Adjacency energy is centered at zero and Laplacian energy is centered at the full graph’s mean degree.",
+      "dependencies": "The target uses the same graph in both energy calls, one with the adjacency matrix and one with the Laplacian matrix.",
+      "hypotheses": "The only group assumptions are a group structure, finiteness, and the existence of a noncommuting pair.",
+      "nonvacuity": "The symmetric group on three elements has noncommuting transpositions and supplies an instance of this obligation.",
+      "quantifiers": "For each finite group G with a noncommuting pair, this is a separate conjunct of the universal conclusion.",
+      "scope_and_credit": "The p. 3 historical E–LE conjecture is attributed to Gutman et al. and reported disproved in general. Remark 4.1(c) and Problem 4.9 ask for the subgroup generating graph comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a46a9d6e8c1dc1d8ea14c4b9132a8d489095c6c096bed3933158bdecf5d6a334",
+  "repository": "lean4human/L4H-20261210-043357-1A73-DasNonabelianSubgroupGeneratingGraphEnergies",
+  "reviewer_operation": "site-review-lKJSurEk_g04aT5BltoGnb4dvorAaZVsDtjntvHxigo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact question on p. 20 is existential over a finite nonabelian counterexample to any conclusion of Remark 4.1. The frozen universal proposition therefore has four spectral conjuncts from part (a), the strict hypoenergetic bound and four weak upper bounds from part (b), and the E–LE comparison from part (c). Pages 1–2 fix the graph, spectra, mean degree and comparison constants. Lemma 2.4 confirms the explicit signless matrix convention. The p. 2 CN-hyperenergetic existence question uses a different graph domain and has its own source coordinate.",
+  "source_digest": "917452ebd8c51c67d8d29c7606e6fd7c615f972819b84a09803ccfdc187b20e1",
+  "target_id": "proposition"
+}
