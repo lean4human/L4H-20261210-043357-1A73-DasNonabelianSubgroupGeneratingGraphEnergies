@@ -24,6 +24,30 @@
           "value": "这一问题同时将论文针对二面体群和双循环群所得的整谱性质与各能量比较推广至任意有限非阿贝尔群，并保留不能由两个元素生成的子群所对应的孤立顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated pairs and ungenerated subgroup vertices both occur in the stated carrier. Isolated vertices remain in the multiset spectrum and in the mean degree denominator. The identity pair and trivial subgroup ensure a nonempty graph, and the comparison constants use real subtraction.",
+        "correspondence": {
+          "conclusion": "The conjunction requires adjacency nonintegrality, three integral spectra, the strict order bound for adjacency energy, four weak complete-graph bounds, and adjacency energy at most Laplacian energy.",
+          "correspondence": "Lean fixes the universal conjunction P over finite nonabelian groups. An affirmative answer to the paper’s counterexample question corresponds to a disproof of P. A proof of P rules out every such counterexample.",
+          "definitions": "Pages 1–2 supply the four matrices, the eigenvalue multiplicities, the four energies and the comparison bounds. The graph follows the p. 2 disjoint union and generated-subgroup adjacency. The signless matrix follows the explicit Q = D + A and the spectral convention used in Lemma 2.4.",
+          "hypotheses": "The quantifier ranges over a group with a finite carrier and a pair of elements that fail to commute. All subgroup vertices belong to the graph, including any with no generating pair.",
+          "reviewer": "site-review-lKJSurEk_g04aT5BltoGnb4dvorAaZVsDtjntvHxigo",
+          "scope": "All ten properties in Remark 4.1 are required for every group in Problem 4.9. The p. 2 question about existence of a CN-hyperenergetic graph ranges over arbitrary finite simple graphs and is a separate entry.",
+          "source_statement": "Problem 4.9 on p. 20 asks whether any finite nonabelian group has a subgroup generating bipartite graph that violates the conclusions of Remark 4.1(a)–(c)."
+        },
+        "dependencies": "The target defines the graph, matrix choices, integral spectrum and energies from Mathlib. The independent citation uses the fixed TrureTuring EnergyBounds.result through Solution.lean. The designated CI checks elaboration against that revision.",
+        "domains": "The Lean group universe is Type and supports the same finite group range as the cited declaration. Vertices are the sum of ordered pairs and the finite subgroup type. The four matrices are real and symmetric, with real spectra and energies.",
+        "evidence": {
+          "audit_sha256": "552f267770b3100370a31733b1a6b51852d5faf9c9a36b63bffda84b1b71de56",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a46a9d6e8c1dc1d8ea14c4b9132a8d489095c6c096bed3933158bdecf5d6a334"
+        },
+        "nonvacuity": "The group of permutations of three elements is finite and the transpositions (12) and (23) fail to commute. Its subgroup generating bipartite graph lies in the quantifier domain.",
+        "preparer": "site-publication-e7677f29b724ef02dfd70fa5d82af5bb34151482",
+        "reviewer": "site-review-lKJSurEk_g04aT5BltoGnb4dvorAaZVsDtjntvHxigo",
+        "source_sha256": "917452ebd8c51c67d8d29c7606e6fd7c615f972819b84a09803ccfdc187b20e1",
+        "target_digest": "d2b2f435ba0d87c1097f3c3b712c140acac8e7461dc43c85c051da6ce981c372"
+      },
       "source": {
         "authors": [
           "Shrabani Das",
@@ -36,7 +60,7 @@
         "revision": "e7677f29b724ef02dfd70fa5d82af5bb34151482",
         "sha256": "917452ebd8c51c67d8d29c7606e6fd7c615f972819b84a09803ccfdc187b20e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2b2f435ba0d87c1097f3c3b712c140acac8e7461dc43c85c051da6ce981c372"
     }
   }
